@@ -342,6 +342,111 @@ KERNELS: list[dict[str, Any]] = [
         ]),
     },
     {
+        "id": "spec-to-nextjs",
+        "name": "Component Spec → Next.js App",
+        "description": "Paste a JSON component spec. Get a complete Next.js client component.",
+        "category": "schema",
+        "pricing": {"kind": "paid", "priceCents": 999},
+        "inputHint": "Paste your component spec JSON...",
+        "exampleInput": (
+            '{\n'
+            '  "name": "PricingCard",\n'
+            '  "props": [\n'
+            '    { "name": "title", "type": "string", "required": true },\n'
+            '    { "name": "price", "type": "string", "required": true },\n'
+            '    { "name": "features", "type": "string[]", "required": true },\n'
+            '    { "name": "highlighted", "type": "boolean", "required": false, "default": "false" }\n'
+            '  ],\n'
+            '  "variant": "card",\n'
+            '  "elements": [\n'
+            '    { "type": "h3", "content": "{{title}}", "class": "text-xl font-bold" },\n'
+            '    { "type": "p", "content": "{{price}}", "class": "text-3xl font-extrabold" },\n'
+            '    {\n'
+            '      "type": "ul",\n'
+            '      "items": "{{features}}",\n'
+            '      "itemClass": "flex items-center gap-2 text-sm text-muted-foreground",\n'
+            '      "class": "space-y-3"\n'
+            '    },\n'
+            '    { "type": "button", "content": "Get Started", "class": "w-full mt-6" }\n'
+            '  ]\n'
+            '}'
+        ),
+        "graph": _graph("Component Spec → Next.js", [
+            _node("in-1", "input", "component-spec", label="Component Spec"),
+            _node("proc-1", "process", "validate-component", label="Validate Spec"),
+            _node("proc-2", "process", "transform", label="Transform to IR", convention="pascalCase"),
+            _node("out-1", "output", "nextjs-app", label="Next.js App", filename="page.tsx"),
+        ], [
+            _edge("in-1", "proc-1"),
+            _edge("proc-1", "proc-2"),
+            _edge("proc-2", "out-1"),
+        ]),
+    },
+    {
+        "id": "spec-to-reflex",
+        "name": "Component Spec → Reflex App",
+        "description": "Paste a JSON component spec. Get a Reflex (Python) component.",
+        "category": "schema",
+        "pricing": {"kind": "paid", "priceCents": 999},
+        "inputHint": "Paste your component spec JSON...",
+        "exampleInput": (
+            '{\n'
+            '  "name": "PricingCard",\n'
+            '  "props": [\n'
+            '    { "name": "title", "type": "string", "required": true },\n'
+            '    { "name": "price", "type": "string", "required": true },\n'
+            '    { "name": "features", "type": "string[]", "required": true },\n'
+            '  ],\n'
+            '  "variant": "card",\n'
+            '  "elements": [\n'
+            '    { "type": "h3", "content": "{{title}}", "class": "text-xl font-bold" },\n'
+            '    { "type": "p", "content": "{{price}}", "class": "text-3xl font-extrabold" },\n'
+            '    { "type": "button", "content": "Get Started", "class": "w-full mt-6" }\n'
+            '  ]\n'
+            '}'
+        ),
+        "graph": _graph("Component Spec → Reflex", [
+            _node("in-1", "input", "component-spec", label="Component Spec"),
+            _node("proc-1", "process", "validate-component", label="Validate Spec"),
+            _node("proc-2", "process", "transform", label="Transform to IR", convention="pascalCase"),
+            _node("out-1", "output", "reflex-app", label="Reflex App", filename="component.py"),
+        ], [
+            _edge("in-1", "proc-1"),
+            _edge("proc-1", "proc-2"),
+            _edge("proc-2", "out-1"),
+        ]),
+    },
+    {
+        "id": "spec-to-fastapi",
+        "name": "Component Spec → FastAPI Router",
+        "description": "Paste a JSON spec. Get a typed FastAPI router with Pydantic models.",
+        "category": "schema",
+        "pricing": {"kind": "paid", "priceCents": 999},
+        "inputHint": "Paste your component spec JSON...",
+        "exampleInput": (
+            '{\n'
+            '  "name": "Task",\n'
+            '  "props": [\n'
+            '    { "name": "title", "type": "string", "required": true },\n'
+            '    { "name": "completed", "type": "boolean", "required": false, "default": "false" },\n'
+            '    { "name": "priority", "type": "integer", "required": false, "default": "0" }\n'
+            '  ],\n'
+            '  "variant": "api",\n'
+            '  "elements": []\n'
+            '}'
+        ),
+        "graph": _graph("Component Spec → FastAPI", [
+            _node("in-1", "input", "component-spec", label="Component Spec"),
+            _node("proc-1", "process", "validate-component", label="Validate Spec"),
+            _node("proc-2", "process", "transform", label="Transform to IR", convention="pascalCase"),
+            _node("out-1", "output", "fastapi-app", label="FastAPI Router", filename="tasks_router.py"),
+        ], [
+            _edge("in-1", "proc-1"),
+            _edge("proc-1", "proc-2"),
+            _edge("proc-2", "out-1"),
+        ]),
+    },
+    {
         "id": "spec-to-component",
         "name": "Component Spec → React",
         "description": "Paste a JSON spec. Get a production-ready React component.",

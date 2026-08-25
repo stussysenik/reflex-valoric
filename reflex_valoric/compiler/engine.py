@@ -7,6 +7,7 @@ from typing import Any
 from ..compiler import ok, err, Result, CompileResult
 from .parsers import parse_input
 from .output import generate_output
+from .fullstack import generate_full_stack
 from .kernels import get_kernel, get_free_kernel_ids, kernels_list
 
 
@@ -102,6 +103,13 @@ def compile(graph: dict[str, Any], raw_input: str) -> dict[str, Any]:
         elif kind == "output":
             if upstream_ir is None:
                 return {"ok": False, "error": {"tag": "InvalidGraph", "message": f"Output node {nid} has no upstream input"}}
+            # Try full-stack generators first, then standard generators
+            result = generate_full_stack(operation, upstream_ir)
+            if result["ok"]:
+                compile_result = result["value"]
+                compile_result.stats["passes"] = passes
+                return {"ok": True, "value": compile_result}
+            # Fall back to standard generators
             result = generate_output(operation, upstream_ir)
             if isinstance(result, Err):
                 return {"ok": False, "error": {"tag": result.tag, "message": result.message}}
