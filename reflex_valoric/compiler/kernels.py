@@ -395,7 +395,7 @@ KERNELS: list[dict[str, Any]] = [
             '  "props": [\n'
             '    { "name": "title", "type": "string", "required": true },\n'
             '    { "name": "price", "type": "string", "required": true },\n'
-            '    { "name": "features", "type": "string[]", "required": true },\n'
+            '    { "name": "features", "type": "string[]", "required": true }\n'
             '  ],\n'
             '  "variant": "card",\n'
             '  "elements": [\n'
@@ -432,7 +432,11 @@ KERNELS: list[dict[str, Any]] = [
             '    { "name": "priority", "type": "integer", "required": false, "default": "0" }\n'
             '  ],\n'
             '  "variant": "api",\n'
-            '  "elements": []\n'
+            '  "elements": [\n'
+            '    { "type": "h2", "content": "{{title}}", "class": "text-xl font-bold" },\n'
+            '    { "type": "p", "content": "Priority: {{priority}}", "class": "text-sm text-gray-500" },\n'
+            '    { "type": "button", "content": "Save task", "class": "mt-4 rounded-md bg-indigo-600 px-4 py-2 text-white" }\n'
+            '  ]\n'
             '}'
         ),
         "graph": _graph("Component Spec → FastAPI", [

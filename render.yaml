@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: valoric-ux-audit
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt && python -m reflex export
+    startCommand: python -m reflex run --single-port --backend-port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: REFLEX_ENV
+        value: prod

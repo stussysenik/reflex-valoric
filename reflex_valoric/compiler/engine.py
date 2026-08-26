@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..compiler import ok, err, Result, CompileResult
+from .types import ok, err, Result, Ok, Err, CompileResult
 from .parsers import parse_input
 from .output import generate_output
 from .fullstack import generate_full_stack

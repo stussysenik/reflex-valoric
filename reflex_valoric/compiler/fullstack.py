@@ -6,8 +6,8 @@ import json
 from dataclasses import dataclass
 from typing import Any
 
-from ..compiler import ok, err, CompileResult
-from ..compiler.mappings import to_pascal_case
+from .types import ok, err, CompileResult
+from .mappings import to_pascal_case
 
 
 def generate_nextjs_app(ir) -> dict:
@@ -120,12 +120,12 @@ def generate_fastapi_app(ir) -> dict:
     lines.append("")
     lines.append("")
     lines.append("@router.get(\"/\", response_model=list[{name}])")
-    lines.append(f"async def list_{name_lower()}():")
+    lines.append(f"async def list_{name_lower}():")
     lines.append(f"    return  # TODO: add your data source")
     lines.append("")
     lines.append("")
     lines.append("@router.post(\"/\", response_model={name})")
-    lines.append(f"async def create_{name_lower()}(item: {name}):")
+    lines.append(f"async def create_{name_lower}(item: {name}):")
     lines.append(f"    return item  # TODO: persist to your data source")
     lines.append("")
 
@@ -150,7 +150,7 @@ def _jsx_to_lines(el, indent: int, props) -> list[str]:
         item_class = f' className="{el.item_class}"' if el.item_class else ""
         results.append(f"{pad}<{el_type}{class_attr}>")
         results.append(f"{pad}  {{{item_ref}.map((item, i) => (")
-        results.append(f"{pad}    <li key={i}{item_class}</item>")
+        results.append(f"{pad}    <li key={{i}}{item_class}>{{item}}</li>")
         results.append(f"{pad}  ))}}")
         results.append(f"{pad}</{el_type}>")
     elif el_type in ("img", "input"):
@@ -165,9 +165,8 @@ def _jsx_to_lines(el, indent: int, props) -> list[str]:
             results.append(f"{pad}<{el_type}{class_attr}>{el.content}</{el_type}>")
     else:
         results.append(f"{pad}<{el_type}{class_attr}>")
-        if el.children:
-            for child in el.children:
-                results.extend(_jsx_to_lines(child, indent + 2, props))
+        for child in getattr(el, "children", None) or []:
+            results.extend(_jsx_to_lines(child, indent + 2, props))
         results.append(f"{pad}</{el_type}>")
 
     return results

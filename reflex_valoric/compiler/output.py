@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ..compiler import ok, err, CompileResult
+from .types import ok, err, CompileResult
 from .mappings import (
     sql_to_ts, sql_to_zod, sql_to_rust, sql_to_go, sql_to_python,
     prisma_to_ts, prisma_to_zod, prisma_to_sql,
@@ -312,7 +312,7 @@ def _generate_jsx(el, indent: int, props) -> list[str]:
         item_class = f' className="{el.item_class}"' if el.item_class else ""
         results.append(f"{pad}<{el_type}{class_attr}>")
         results.append(f"{pad}  {{{item_ref}.map((item, i) => (")
-        results.append(f"{pad}    <li key={i}{item_class}</item>")
+        results.append(f"{pad}    <li key={{i}}{item_class}>{{item}}</li>")
         results.append(f"{pad}  ))}}")
         results.append(f"{pad}</{el_type}>")
         return results

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from ..compiler import (
+from .types import (
     ok, err,
     SqlTable, SqlColumn,
     PrismaModel, PrismaField,
@@ -175,12 +175,35 @@ def parse_component_spec(raw: str) -> Result:
 
 # ─── Dispatch ────────────────────────────────────────────────────────────────
 
+def parse_openapi(raw: str) -> Result:
+    """Parse a JSON OpenAPI 3 spec into path/method IR for client generation."""
+    try:
+        spec = json.loads(raw)
+    except json.JSONDecodeError as e:
+        return err("ParseError", f"Invalid OpenAPI JSON: {e}")
+
+    paths: list[dict] = []
+    for path, path_item in (spec.get("paths") or {}).items():
+        methods = []
+        for method in ("get", "post", "put", "patch", "delete"):
+            op = path_item.get(method)
+            if not isinstance(op, dict):
+                continue
+            operation_id = op.get("operationId") or f"{method}{path.replace('/', '_')}"
+            methods.append({"method": method.upper(), "operationId": operation_id})
+        if methods:
+            paths.append({"path": path, "methods": methods})
+
+    return ok(ParsedInput(kind="openapi", data={"paths": paths}))
+
+
 PARSERS = {
     "sql-ddl": parse_sql_ddl,
     "prisma": parse_prisma,
     "json-schema": parse_json_schema,
     "graphql": parse_graphql,
     "component-spec": parse_component_spec,
+    "openapi": parse_openapi,
 }
 
 
